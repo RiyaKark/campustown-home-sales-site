@@ -258,7 +258,8 @@
     }
     body.dark h1, body.dark h2, body.dark h3, body.dark h4,
     body.dark .page-title, body.dark .chart-title { color:#f3ead7; }
-    body.dark .bar-label { color:#d5e0db; }
+    body.dark .bar-label, body.dark .rank-shift-name, body.dark .change-name,
+    body.dark .dot-label { color:#f3ead7; }
     body.dark .brand { color:#f3ead7; }
     body.dark .section-note, body.dark .page-lede, body.dark .fine-print,
     body.dark .dashboard-panel > p, body.dark .control label, body.dark .filter-section-label,
@@ -274,7 +275,7 @@
     body.dark .control input, body.dark .control select, body.dark .theme-toggle { color:var(--ink); border-color:var(--line); background:#172421; }
     body.dark .controls { border-color:var(--line); background:#192724; }
     body.dark .data-table th { color:var(--muted); background:#22332f; }
-    body.dark .data-table td, body.dark .bar-value, body.dark .rank-shift-name, body.dark .change-name, body.dark .dot-label, body.dark .dot-value { color:#d2dfdb; }
+    body.dark .data-table td, body.dark .bar-value, body.dark .dot-value { color:#d2dfdb; }
     body.dark .rank-shift-value, body.dark .change-value,
     body.dark .bar-row, body.dark .panel > p:not(.answer),
     body.dark .metric-card span, body.dark .scope span { color:#d5e0db; }
