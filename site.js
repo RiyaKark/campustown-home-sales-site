@@ -92,6 +92,24 @@ const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD
       document.querySelector("#q6-table").innerHTML = tableRows(data.q6, item => [safe(item.campus), whole.format(item.sales), money.format(item.taxTotal), money.format(item.saleTotal), percent(item.taxPercent)]);
     }
 
+    function renderInsights(data) {
+      const repeated=data.addressRepeats;
+      const featured=repeated.find(item=>item.address==="456 E Beaver Ave"&&item.city==="State College")||repeated[0];
+      document.querySelector("#repeat-group-count").textContent=whole.format(repeated.length);
+      document.querySelector("#repeat-row-count").textContent=whole.format(data.addressRepeatSales);
+      document.querySelector("#repeat-excess-count").textContent=whole.format(data.addressExcessSales);
+      document.querySelector("#repeat-excess-eligible").textContent=whole.format(data.addressExcessEligibleSales);
+      document.querySelector("#featured-repeat-address").textContent=featured.address;
+      document.querySelector("#featured-repeat-count").textContent=whole.format(featured.eligibleSales);
+      document.querySelector("#featured-repeat-min").textContent=money.format(featured.minPrice);
+      document.querySelector("#featured-repeat-max").textContent=money.format(featured.maxPrice);
+      document.querySelector("#median-winner").textContent=`${data.q1[0].label} (${money.format(data.q1[0].median)})`;
+      document.querySelector("#dated-sales-count").textContent=whole.format(data.q5.reduce((sum,item)=>sum+item.sales,0));
+      document.querySelector("#repeat-address-table").innerHTML=repeated.map(item=>`<tr><td>${safe(item.address)}</td><td>${safe(item.city)}, ${safe(item.state)}</td><td class="num">${whole.format(item.sales)}</td><td class="num">${whole.format(item.eligibleSales)}</td><td class="num">${item.eligibleSales?`${money.format(item.minPrice)}–${money.format(item.maxPrice)}`:"No eligible prices"}</td></tr>`).join("");
+      document.querySelector("#repeat-median-table").innerHTML=data.addressMedianEffect.map(item=>{const delta=item.medianChange===0?"$0":`${item.medianChange>0?"+":"−"}${money.format(Math.abs(item.medianChange))}`;return `<tr><td>${safe(item.label)}</td><td class="num">${whole.format(item.repeatedAddressGroups)}</td><td class="num">${whole.format(item.sales)} / ${whole.format(item.dedupedSales)}</td><td class="num">${money.format(item.median)}</td><td class="num">${money.format(item.dedupedMedian)}</td><td class="num">${delta}</td></tr>`;}).join("");
+      document.querySelector("#median-effects-copy").textContent=data.addressMedianEffect.map(item=>`${item.label}: ${money.format(item.median)} to ${money.format(item.dedupedMedian)} (${item.medianChange===0?"unchanged":`${item.medianChange>0?"+":"−"}${money.format(Math.abs(item.medianChange))}`})`).join("; ")+".";
+    }
+
     const dashboardDefaults = {campus:"all",city:"all",year:"all",beds:"all",priceMin:"10000",priceMax:"5000000",livingMin:null,livingMax:null,garage:"any",basement:"any",fireplace:"any",compareA:null,compareB:null};
     let dashboardSort={key:"median",direction:"desc"}, dashboardRows=[], townMap=null, townMarkers=[];
 
@@ -287,6 +305,7 @@ const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD
         if (campusCount) campusCount.textContent = data.q4.length;
         if (document.querySelector("#q1-answer")) { renderQ1(data); renderQ2(data); renderQ3(data); }
         if (document.querySelector("#q4-answer")) { renderQ4(data); renderQ5(data); renderQ6(data); }
+        if (document.querySelector("#insight-data")) renderInsights(data);
       })
       .catch(() => document.querySelectorAll(".loading").forEach(node => { node.className = "error"; node.textContent = "The report data could not be loaded. Please refresh or try again later."; }));
 

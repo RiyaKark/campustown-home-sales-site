@@ -48,9 +48,16 @@ def build(rows):
     campus_year_prices = defaultdict(lambda: defaultdict(list))
     campus_days = defaultdict(list)
     campus_tax = defaultdict(lambda: [0.0, 0, 0])
+    address_groups = defaultdict(list)
+    address_dedup_city_prices = defaultdict(list)
+    seen_addresses = set()
 
     for row in rows:
         key = city_key(row)
+        address_key = (row["address_street"], row["city"], row["state"], row["zipcode"])
+        address_groups[address_key].append(row)
+        first_at_address = address_key not in seen_addresses
+        seen_addresses.add(address_key)
         try:
             raw_price = int(row["sale_price"])
         except (TypeError, ValueError):
@@ -60,6 +67,8 @@ def build(rows):
         if price is not None:
             valid_city_prices[key].append(price)
             q1_groups[key].append(price)
+            if first_at_address:
+                address_dedup_city_prices[key].append(price)
 
             date = row["sale_date"]
             if date:
@@ -88,6 +97,36 @@ def build(rows):
         for key, vals in q1_groups.items()
     ]
     q1.sort(key=lambda item: (-item["median"], item["label"]))
+
+    repeated_address_groups = []
+    for address_key, sales in address_groups.items():
+        if len(sales) < 2:
+            continue
+        eligible_prices = [int(row["sale_price"]) for row in sales if usable_price(row) is not None]
+        repeated_address_groups.append({
+            "address": address_key[0], "city": address_key[1], "state": address_key[2],
+            "sales": len(sales), "eligibleSales": len(eligible_prices),
+            "minPrice": min(eligible_prices) if eligible_prices else None,
+            "maxPrice": max(eligible_prices) if eligible_prices else None,
+        })
+    repeated_address_groups.sort(key=lambda item: (-item["sales"], item["city"], item["address"]))
+    address_excess_eligible_sales = sum(item["eligibleSales"] for item in repeated_address_groups) - sum(
+        len([row for row in sales[:1] if usable_price(row) is not None])
+        for address_key, sales in address_groups.items() if len(sales) > 1
+    )
+
+    repeated_cities = {city_key(row) for address_key, sales in address_groups.items() if len(sales) > 1 for row in sales}
+    address_median_effect = []
+    for key in sorted(repeated_cities):
+        correct = q1_groups[key]
+        deduped = address_dedup_city_prices[key]
+        address_median_effect.append({
+            "city": key[0], "state": key[1], "label": city_label(key),
+            "repeatedAddressGroups": sum(1 for address_key, sales in address_groups.items() if len(sales) > 1 and (address_key[1], address_key[2]) == key),
+            "sales": len(correct), "dedupedSales": len(deduped),
+            "median": med(correct), "dedupedMedian": med(deduped),
+            "medianChange": med(deduped) - med(correct),
+        })
 
     q2 = []
     for key, vals in all_city_prices.items():
@@ -154,6 +193,11 @@ def build(rows):
         "q4": q4,
         "q5": q5,
         "q6": q6,
+        "addressRepeats": repeated_address_groups,
+        "addressRepeatSales": sum(item["sales"] for item in repeated_address_groups),
+        "addressExcessSales": sum(item["sales"] - 1 for item in repeated_address_groups),
+        "addressExcessEligibleSales": address_excess_eligible_sales,
+        "addressMedianEffect": address_median_effect,
     }
 
 

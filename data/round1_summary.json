@@ -735,5 +735,200 @@
       "taxPercent": 0.6300938336930568,
       "sales": 4405
     }
+  ],
+  "addressRepeats": [
+    {
+      "address": "456 E Beaver Ave",
+      "city": "State College",
+      "state": "PA",
+      "sales": 10,
+      "eligibleSales": 10,
+      "minPrice": 210000,
+      "maxPrice": 395000
+    },
+    {
+      "address": "200 Highland Ave",
+      "city": "State College",
+      "state": "PA",
+      "sales": 9,
+      "eligibleSales": 9,
+      "minPrice": 215000,
+      "maxPrice": 265000
+    },
+    {
+      "address": "222 W Beaver Ave",
+      "city": "State College",
+      "state": "PA",
+      "sales": 7,
+      "eligibleSales": 7,
+      "minPrice": 245000,
+      "maxPrice": 390000
+    },
+    {
+      "address": "616 E College Ave",
+      "city": "State College",
+      "state": "PA",
+      "sales": 7,
+      "eligibleSales": 7,
+      "minPrice": 339900,
+      "maxPrice": 400000
+    },
+    {
+      "address": "458 E College Ave",
+      "city": "State College",
+      "state": "PA",
+      "sales": 5,
+      "eligibleSales": 5,
+      "minPrice": 171875,
+      "maxPrice": 253000
+    },
+    {
+      "address": "455 Windmere Dr",
+      "city": "State College",
+      "state": "PA",
+      "sales": 4,
+      "eligibleSales": 4,
+      "minPrice": 389900,
+      "maxPrice": 443000
+    },
+    {
+      "address": "112 Alma Mater Ct",
+      "city": "State College",
+      "state": "PA",
+      "sales": 3,
+      "eligibleSales": 3,
+      "minPrice": 378000,
+      "maxPrice": 405000
+    },
+    {
+      "address": "333 S Allen St",
+      "city": "State College",
+      "state": "PA",
+      "sales": 3,
+      "eligibleSales": 3,
+      "minPrice": 315000,
+      "maxPrice": 345000
+    },
+    {
+      "address": "415 S Atherton St",
+      "city": "State College",
+      "state": "PA",
+      "sales": 3,
+      "eligibleSales": 3,
+      "minPrice": 140000,
+      "maxPrice": 165000
+    },
+    {
+      "address": "915 Southgate Dr",
+      "city": "State College",
+      "state": "PA",
+      "sales": 3,
+      "eligibleSales": 3,
+      "minPrice": 204000,
+      "maxPrice": 250000
+    },
+    {
+      "address": "1098 Millbrook Cir",
+      "city": "Chapel Hill",
+      "state": "NC",
+      "sales": 2,
+      "eligibleSales": 2,
+      "minPrice": 395000,
+      "maxPrice": 2197889
+    },
+    {
+      "address": "3595 Thicket Run Pl",
+      "city": "Charlottesville",
+      "state": "VA",
+      "sales": 2,
+      "eligibleSales": 2,
+      "minPrice": 678453,
+      "maxPrice": 715000
+    },
+    {
+      "address": "5019 SW 51st Dr",
+      "city": "Gainesville",
+      "state": "FL",
+      "sales": 2,
+      "eligibleSales": 2,
+      "minPrice": 374990,
+      "maxPrice": 425000
+    },
+    {
+      "address": "142 Alma Mater Ct",
+      "city": "State College",
+      "state": "PA",
+      "sales": 2,
+      "eligibleSales": 2,
+      "minPrice": 349900,
+      "maxPrice": 400000
+    },
+    {
+      "address": "670 Oakwood Ave",
+      "city": "State College",
+      "state": "PA",
+      "sales": 2,
+      "eligibleSales": 2,
+      "minPrice": 390000,
+      "maxPrice": 405000
+    },
+    {
+      "address": "806 Stratford Dr",
+      "city": "State College",
+      "state": "PA",
+      "sales": 2,
+      "eligibleSales": 2,
+      "minPrice": 168000,
+      "maxPrice": 205500
+    }
+  ],
+  "addressRepeatSales": 66,
+  "addressExcessSales": 50,
+  "addressExcessEligibleSales": 50,
+  "addressMedianEffect": [
+    {
+      "city": "Chapel Hill",
+      "state": "NC",
+      "label": "Chapel Hill, NC",
+      "repeatedAddressGroups": 1,
+      "sales": 2705,
+      "dedupedSales": 2704,
+      "median": 734000,
+      "dedupedMedian": 733500.0,
+      "medianChange": -500.0
+    },
+    {
+      "city": "Charlottesville",
+      "state": "VA",
+      "label": "Charlottesville, VA",
+      "repeatedAddressGroups": 1,
+      "sales": 2759,
+      "dedupedSales": 2758,
+      "median": 613000,
+      "dedupedMedian": 612750.0,
+      "medianChange": -250.0
+    },
+    {
+      "city": "Gainesville",
+      "state": "FL",
+      "label": "Gainesville, FL",
+      "repeatedAddressGroups": 1,
+      "sales": 5467,
+      "dedupedSales": 5466,
+      "median": 350000,
+      "dedupedMedian": 350000.0,
+      "medianChange": 0.0
+    },
+    {
+      "city": "State College",
+      "state": "PA",
+      "label": "State College, PA",
+      "repeatedAddressGroups": 13,
+      "sales": 1348,
+      "dedupedSales": 1301,
+      "median": 430000.0,
+      "dedupedMedian": 435000,
+      "medianChange": 5000.0
+    }
   ]
 }
