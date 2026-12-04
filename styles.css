@@ -258,6 +258,7 @@
     }
     body.dark h1, body.dark h2, body.dark h3, body.dark h4,
     body.dark .page-title, body.dark .chart-title { color:#f3ead7; }
+    body.dark .bar-label { color:#d5e0db; }
     body.dark .brand { color:#f3ead7; }
     body.dark .section-note, body.dark .page-lede, body.dark .fine-print,
     body.dark .dashboard-panel > p, body.dark .control label, body.dark .filter-section-label,
