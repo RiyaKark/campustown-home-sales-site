@@ -236,6 +236,9 @@
     .leaflet-container { font-family:"DM Sans",sans-serif; }
     .leaflet-popup-content-wrapper, .leaflet-popup-tip { color:var(--ink); background:var(--surface); }
     .leaflet-popup-content { font-size:.78rem; line-height:1.55; }
+    .leaflet-popup-content button.map-select-city { padding:6px 12px; border:0; border-radius:10px; color:#fff; background:#68716e; font:600 .78rem "DM Sans",sans-serif; cursor:pointer; }
+    .leaflet-popup-content button.map-select-city:hover { background:#48534f; }
+    .leaflet-popup-content button.map-select-city:focus-visible { outline:3px solid #62c19a; outline-offset:2px; }
     .map-hint { margin:9px 0 0; color:var(--muted); font-size:.67rem; }
     .compare-controls { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:13px; }
     .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
@@ -253,6 +256,14 @@
       --green:#62c19a; --green-dark:#8edbb7; --mint:#31574b; --soft-gold:#493d2a;
       --shadow:0 18px 50px rgba(0,0,0,.22);
     }
+    body.dark h1, body.dark h2, body.dark h3, body.dark h4,
+    body.dark .page-title, body.dark .chart-title { color:#f3ead7; }
+    body.dark .brand { color:#f3ead7; }
+    body.dark .section-note, body.dark .page-lede, body.dark .fine-print,
+    body.dark .dashboard-panel > p, body.dark .control label, body.dark .filter-section-label,
+    body.dark .chart-subtitle, body.dark .map-hint, body.dark footer, body.dark .insight-copy,
+    body.dark .distance-stat span, body.dark .compare-card span { color:#c6d2cd; }
+    body.dark .nav-links, body.dark .nav-links a { color:#d5e0db; }
     body.dark .site-header { background:rgba(23,36,33,.92); }
     body.dark .hero { background:#102f2b; }
     body.dark .scope span, body.dark .page-card, body.dark table.data-table { color:var(--ink); background:var(--surface); }
@@ -263,6 +274,12 @@
     body.dark .controls { border-color:var(--line); background:#192724; }
     body.dark .data-table th { color:var(--muted); background:#22332f; }
     body.dark .data-table td, body.dark .bar-value, body.dark .rank-shift-name, body.dark .change-name, body.dark .dot-label, body.dark .dot-value { color:#d2dfdb; }
+    body.dark .rank-shift-value, body.dark .change-value,
+    body.dark .bar-row, body.dark .panel > p:not(.answer),
+    body.dark .metric-card span, body.dark .scope span { color:#d5e0db; }
+    body.dark .distance-stat { background:#263f38; }
+    body.dark .distance-stat strong { color:#a1e3c2; }
+    body.dark .filter-actions .control-action.secondary { color:#e6f2ec; background:#31574b; }
     body.dark .bar-track, body.dark .change-track { background:#344540; }
     body.dark .rank-shift-track { border-color:#52645e; }
     body.dark .month-chart { border-color:var(--line); }

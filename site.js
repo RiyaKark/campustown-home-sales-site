@@ -353,7 +353,11 @@ const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD
         fill("#q10-campus", campuses);
         fill("#q10-beds", bedroomValues, value=>`${value} ${value===1?"bedroom":"bedrooms"} minimum`);
         const listeners = [["#q7-beds",updateQ7],["#q8-min",updateQ8],["#q8-max",updateQ8],["#q9-city",updateQ9],["#q9-year",updateQ9],["#q10-campus",updateQ10],["#q10-budget",updateQ10],["#q10-beds",updateQ10]];
-        listeners.forEach(([selector,handler])=>document.querySelector(selector).addEventListener("input",()=>handler(rows)));
+        listeners.forEach(([selector,handler])=>{
+          const field=document.querySelector(selector);
+          field.addEventListener("input",()=>handler(rows));
+          if(selector==="#q8-min"||selector==="#q8-max") field.addEventListener("wheel",event=>event.preventDefault(),{passive:false});
+        });
         updateQ7(rows); updateQ8(rows); updateQ9(rows); updateQ10(rows);
         if(document.querySelector("#explore-dashboard")) initDashboard(rows);
       })
