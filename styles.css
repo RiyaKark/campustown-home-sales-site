@@ -258,8 +258,8 @@
     }
     body.dark h1, body.dark h2, body.dark h3, body.dark h4,
     body.dark .page-title, body.dark .chart-title { color:#f3ead7; }
-    body.dark .bar-label, body.dark .rank-shift-name, body.dark .change-name,
-    body.dark .dot-label { color:#f3ead7; }
+    body.dark .bar-list .bar-label, body.dark .rank-shift-name, body.dark .change-name,
+    body.dark .dot-label { color:#fff8e7; }
     body.dark .brand { color:#f3ead7; }
     body.dark .section-note, body.dark .page-lede, body.dark .fine-print,
     body.dark .dashboard-panel > p, body.dark .control label, body.dark .filter-section-label,
