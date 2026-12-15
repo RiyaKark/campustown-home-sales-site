@@ -276,6 +276,7 @@
     body.dark .controls { border-color:var(--line); background:#192724; }
     body.dark .data-table th { color:var(--muted); background:#22332f; }
     body.dark .data-table td, body.dark .bar-value, body.dark .dot-value { color:#d2dfdb; }
+    body.dark #q3 .rank-table th, body.dark #q3 .rank-table td { color:#fff8e7; }
     body.dark .rank-shift-value, body.dark .change-value,
     body.dark .bar-row, body.dark .panel > p:not(.answer),
     body.dark .metric-card span, body.dark .scope span { color:#d5e0db; }
